@@ -1,0 +1,222 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}[Ligatures=TeXOff]
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\newfontfamily\urdu[Script=Arabic]{Noto Naskh Arabic}
+\TeXXeTstate=1
+\newcommand{\ur}[1]{{\urdu\beginR #1\endR}}
+\newcommand{\tab}[1]{\begin{center}\resizebox{\linewidth}{!}{\input{tables/#1.tex}}\end{center}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+\includegraphics[width=4cm]{logo.png}\\[1cm]
+{\large\textbf{National University of Sciences \& Technology}}\\
+School of Electrical Engineering and Computer Science\\
+Department of Computing\\[1cm]
+CS 417: Large Language Model (2+1)\\[2cm]
+{\Large\textbf{Semester Project}}\\[4pt]
+{\large Building a Bilingual (Urdu-English) Compact Language Model\\via Continual Pre-Training and Instruction Tuning}\\[2cm]
+\textbf{Dawud Khan}\\
+CS 13B, GP02\\
+CMS ID: 474577\\[1cm]
+Submitted to: Dr.\ Naima Iltaf\\
+Date: 27th December 2026
+\end{titlepage}
+
+\section*{Overview}
+This project adapts Qwen2.5-0.5B, a base model with 0.5B parameters, into an Urdu-English assistant in two stages. Continual pre-training (CPT) on Urdu text mixed with English replay teaches the model more Urdu. Supervised fine-tuning (SFT) on bilingual instructions then teaches it to follow requests. All training ran on one laptop GPU (RTX 4070, 8 GB) and took under a day of GPU time in total.
+
+The final model is CPT on 100M tokens (70\% Urdu, 30\% English) followed by SFT. Urdu perplexity falls from 13.53 for the base model to 3.74 after CPT and 4.17 after SFT. On FLORES-200 the final model beats Qwen2.5-0.5B-Instruct by 6.5 chrF from English to Urdu and by 10.2 from Urdu to English. The answers to the two research questions:
+\begin{enumerate}\itemsep0pt
+\item \textbf{More Urdu helps Urdu and costs some English.} With a fixed budget of 15M tokens, raising the Urdu share from 50\% to 90\% cuts Urdu perplexity by 10\% and raises English perplexity by 4.6\%. English reasoning benchmarks barely move, but English reading comprehension (Belebele) drops after any amount of CPT.
+\item \textbf{CPT then SFT beats direct SFT on Urdu and on translation.} The translation gain is large and significant, and it holds across two training seeds. On the 60 judged prompts all three judges prefer the CPT models, but two seeds of the same model differ by about as much.
+\end{enumerate}
+
+\section{Data}
+\textbf{CPT corpus.} The Urdu text is the corpus I collected in Assignment 1: 1,265.6 MB in 595,827 documents from Urdu Wikipedia (41\%), CC-100 web text (54\%), and my own collection from Urdu Wikisource, VOA Urdu and Express Urdu (5\%). Cleaning took seven steps: Unicode normalisation (NFC, Arabic letters mapped to their Urdu forms, invisible characters removed), removal of lines that are mostly non-Urdu or wiki markup, removal of repeated lines, removal of documents under 30 words or with no Urdu-only letters, exact deduplication of documents, removal of boilerplate lines found in 10 or more documents, and a final length filter. I split it by document into 98\% train, 1\% validation and 1\% test. The English replay comes from the FineWeb 10BT sample, deduplicated by hash. Documents are packed into chunks of 1,024 tokens with an end-of-text token between documents.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+pool & Urdu tokens & Urdu docs & English tokens & English docs \\
+\midrule
+15M-token runs (training pool) & 14.0M & 17,112 & 8.0M & 11,501 \\
+100M-token run (training pool) & 71.0M & 89,527 & 31.0M & 45,945 \\
+validation / test (shared) & 0.5M / 0.5M & 603 / 689 & 0.5M / 0.5M & 710 / 734 \\
+\bottomrule
+\end{tabular}
+\caption{CPT data. A 15M-token run at 70/30 draws 10.5M Urdu and 4.5M English tokens from its pool. The Qwen tokenizer reads 1.52 Urdu characters per token against 4.5 for English, so the same number of tokens covers about a third as much Urdu text.}
+\end{table}
+
+\textbf{SFT data.} 15,122 single-turn examples (14,820 train, 302 validation), two thirds of them in Urdu. Urdu instructions come from urdu-instruct (without its reasoning category), Urdu Alpaca and Aya. English instructions come from No Robots and Alpaca. XL-Sum Urdu adds article summaries, kept only where at least 70\% of the summary's words appear in the article. Tatoeba adds 2,373 human-translated sentence pairs in both directions. I dropped examples longer than 1,024 tokens, Urdu answers with less than 80\% Urdu script, English answers with more than 5\% Urdu script, and any example whose prompt matched an evaluation prompt. A first version (v1, 11k examples) had no XL-Sum or Tatoeba data. All results use v2 unless stated otherwise.
+
+\begin{table}[H]
+\centering\small
+\input{tables/sft_data.tex}
+\caption{SFT data by source (v2).}
+\end{table}
+
+\section{Training setup}
+Both stages use Hugging Face \texttt{transformers}, \texttt{peft} and \texttt{trl}. To fit full fine-tuning into 8 GB, the weights stay in fp32 with bf16 autocast, the optimizer is 8-bit AdamW from \texttt{bitsandbytes}, and gradient checkpointing is on. SFT formats every example with Qwen's ChatML template and computes the loss on the answer only.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.24\linewidth}p{0.21\linewidth}p{0.21\linewidth}p{0.21\linewidth}}
+\toprule
+ & CPT, full & CPT, LoRA & SFT, full \\
+\midrule
+learning rate, schedule & 2e-5, cosine & 2e-4, cosine & 1e-5, cosine \\
+warm-up, weight decay, grad.\ clip & 3\%, 0.01, 1.0 & 3\%, 0.01, 1.0 & 3\%, 0.01, 1.0 \\
+batch & 16 sequences of 1,024 tokens & 16 sequences of 1,024 tokens & 16 examples, up to 1,024 tokens \\
+length & 1 epoch: 916 steps (15M), 6,104 steps (100M) & 1 epoch: 916 steps & 2 epochs: 1,854 steps \\
+trainable parameters & 494M (all) & 35.2M (6.6\%), rank 64, alpha 128, all linear layers & 494M (all) \\
+peak GPU memory & 7.08 GB & 3.23 GB & 5.63 GB \\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameters. The LoRA adapters are merged into the weights before evaluation.}
+\end{table}
+
+Figure~\ref{fig:sft} shows the SFT losses. Training loss drops at the start of the second epoch, when the model sees each example again. Validation loss keeps falling through both epochs, so two epochs did not overfit. The CPT models start SFT with a lower loss and keep the lead to the end.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/sft_loss.pdf}
+\caption{SFT loss for the same SFT run started from the base model and from the two 70/30 CPT models (seed 0).}
+\label{fig:sft}
+\end{figure}
+
+\section{Evaluation setup}
+\begin{itemize}\itemsep0pt
+\item \textbf{Perplexity} on the held-out Urdu and English test sets (0.5M tokens each). I chose the CPT mix on the validation sets.
+\item \textbf{LLM judge} on 60 prompts: 10 each of Urdu and English question answering, Urdu and English summarization, and translation in both directions with reference translations. A judge model scores each answer from 1 to 10 against a rubric that caps an answer in the wrong language at 4. The main judge is gpt-6-luna (median of 3 samples). Two more judges score every answer once as a cross-check: the same model with reasoning off, and gemma3:12b running locally. Before use, each judge scored 22 answers that I had scored by hand (Table~\ref{tab:judges}).
+\item \textbf{FLORES-200} devtest, 1,012 sentences in each direction, scored with chrF. It is a standard translation benchmark and far larger than the judged set. In the tables, en-ur means English to Urdu and ur-en the reverse.
+\item \textbf{Benchmarks} with \texttt{lm-eval}, zero-shot: HellaSwag, ARC-Easy, PIQA and WinoGrande for English reasoning, and Belebele reading comprehension in English and Urdu.
+\item \textbf{Significance.} Judge scores use a paired sign-flip permutation test and chrF a paired bootstrap. Both tests only measure noise from the choice of test items. To measure noise from training, I repeated each of the three main SFT runs with a second seed.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\input{tables/judges.tex}
+\caption{Judge agreement with my scores on 22 answers. "Pairs" counts the groups of answers to the same prompt where the judge ranks every answer in my order. I wrote the rubric while looking at these 22 items, so these numbers are optimistic.}
+\label{tab:judges}
+\end{table}
+
+\section{Q1: Does more Urdu data help Urdu at the expense of English?}
+Three full CPT runs on 15M tokens each differ only in the Urdu share: 50\%, 70\% and 90\%. Two LoRA runs at 70\% and 90\% test the cheaper method, and one 100M-token run at 70\% tests more data.
+
+\begin{table}[H]
+\small\tab{cpt}
+\caption{CPT results. "Eng.\ avg" is the mean accuracy over HellaSwag, ARC-Easy, PIQA and WinoGrande. Belebele has 4 options, so 25 is chance. Standard errors are about 0.5 for HellaSwag and 1.4 to 1.7 for Belebele.}
+\label{tab:cpt}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.36\linewidth}\includegraphics[width=\linewidth]{figures/tradeoff.pdf}\end{minipage}\hfill
+\begin{minipage}{0.62\linewidth}\includegraphics[width=\linewidth]{figures/cpt_mix.pdf}\end{minipage}
+\caption{Left: validation perplexity of every CPT model. Right: validation loss during the 15M-token runs.}
+\label{fig:q1}
+\end{figure}
+
+\textbf{Yes, with a small English cost.} Going from 50\% to 90\% Urdu lowers Urdu test perplexity from 5.30 to 4.76 and raises English perplexity from 22.69 to 23.74, against 22.59 for the base model (Table~\ref{tab:cpt}). English validation loss rises in the first third of every run and then partly recovers as the learning rate decays. The rise is largest at 90\% (Figure~\ref{fig:q1}).
+
+The English reasoning average stays between 59.0 and 59.3, against 59.1 for the base model. Only HellaSwag drops, by 1.5 to 1.8 points in the 15M runs whatever the mix. English Belebele falls from 45.6 to between 30 and 39 after any CPT, and the size of the drop does not follow the Urdu share. Belebele asks for the answer as a letter (A, B, C or D), and part of the drop comes from the model losing that format: SFT later recovers most of it (Section~\ref{sec:q2}). Urdu Belebele stays at chance for every model, so it cannot show Urdu gains at this model size.
+
+\textbf{Chosen configuration.} The rule picks the lowest Urdu validation perplexity among full-CPT mixes whose English validation perplexity stays within 5\% of the base model's. That gives 70/30, since the 90/10 mix reaches 20.64 against a limit of 20.59. I first applied the rule to test perplexity and got the same choice. Using validation perplexity keeps the test set out of the decision. The margin is thin and the 5\% limit is my own judgement call, but 70/30 is also the mix the project brief recommends (20 to 30\% English replay).
+
+\textbf{LoRA and data size.} LoRA trains 6.6\% of the parameters and needs less than half the memory, and it also moves the model less. At 70/30 it lands next to the full 50/50 run on both languages, so it gives a smaller step along the same trade-off rather than a better one. More data helps both languages. At 100M tokens the 70/30 mix reaches Urdu perplexity 3.74 (25\% lower than at 15M) and English 22.79, below the 15M run's 23.00. Its English loss peaks after about 30M tokens and then falls back (Figure~\ref{fig:scaling}).
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/scaling.pdf}
+\caption{Validation loss for the 70/30 mix trained on 15M and on 100M tokens.}
+\label{fig:scaling}
+\end{figure}
+
+\section{Q2: Does CPT followed by SFT beat direct SFT?}
+\label{sec:q2}
+I ran the same SFT (v2 data, same hyperparameters) from three starting points: the base model (direct SFT), the 15M-token 70/30 CPT model and the 100M-token one. Each ran with two seeds.
+
+\begin{table}[H]
+\small\tab{main}
+\caption{Main comparison. SFT rows are means over two training seeds, except the benchmark columns (seed 0 only). Judge scores are out of 10 on the 60 prompts, and FLORES is chrF. The released model is seed 0 of the last row.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figures/flores.pdf}
+\caption{FLORES-200 chrF. Bars are seed means and dots the individual seeds.}
+\label{fig:flores}
+\end{figure}
+
+\textbf{Translation and Urdu modelling: yes.} On FLORES, CPT 100M + SFT beats direct SFT by 2.6 chrF from English to Urdu and 8.5 from Urdu to English (seed means, Figure~\ref{fig:flores}). I tested two steps, 15M CPT over direct SFT and 100M CPT over 15M, in both directions and for both seeds. Seven of these eight gains have p of 0.001 or less, the smallest value 2,000 bootstrap rounds can give. The exception is the 15M model's English to Urdu gain in seed 1 (+0.34, p = 0.09). Two seeds of the same configuration differ by at most 0.6 chrF, so the CPT effect is 4 to 14 times the seed noise. The CPT gain in Urdu perplexity also survives SFT: 4.17 against 8.92 for direct SFT (Table~\ref{tab:main}).
+
+\textbf{General instruction following: a small edge that 60 prompts cannot confirm.} All three judges rank CPT 100M + SFT above direct SFT in both seeds. Under the main judge the gap is +0.28 (p = 0.42) and +0.37 (p = 0.31). Only gemma3 finds it significant (+1.23 with p = 0.002, and +0.95 with p = 0.009). The two seeds of the final model also differ from each other by 0.38 under the main judge (p = 0.04), so the training seed alone can produce a gap of this size. Table~\ref{tab:tasks} shows where the gain comes from: Urdu to English translation (3.6 to 6.0) and slightly better Urdu QA. English summarization gets worse (5.6 to 4.3).
+
+\begin{table}[H]
+\centering\small
+\input{tables/tasks.tex}
+\caption{Main-judge scores by task (seed means), and how often the answer is in the language the prompt asks for.}
+\label{tab:tasks}
+\end{table}
+
+\textbf{What CPT costs.} SFT raises English perplexity to about 25.3 for every model, with or without CPT, so that cost comes from SFT. After SFT, all models score at or above the base model on the English reasoning average (60.1 to 61.0 against 59.1). English Belebele, however, falls from 51.1 (direct SFT) to 46.4 (15M CPT) and 40.9 (100M CPT), well outside the standard error of 1.7. This is the clearest sign of forgetting in the project: more Urdu training hurts English reading comprehension while English perplexity hardly changes.
+
+\textbf{SFT data.} Adding XL-Sum and Tatoeba (v1 to v2) improved the judged translations but barely moved FLORES (direct SFT 17.9 / 24.2 to 18.4 / 24.7). Tatoeba sentences are short and simple like the judged ones, while FLORES is news text. CPT moved FLORES far more than the new SFT data did.
+
+\section{Failure analysis}
+\textbf{Hallucination is the main failure.} Urdu QA scores about 2 out of 10 for every model, including Qwen2.5-0.5B-Instruct. The answers are fluent Urdu and confidently wrong, which points to the model's size rather than its grasp of the language. Summaries add facts that are not in the text. Table~\ref{tab:examples} shows typical cases from the final model.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{0.24\linewidth}p{0.36\linewidth}p{0.32\linewidth}}
+\toprule
+prompt & final model's answer & problem \\
+\midrule
+\ur{پاکستان کا سب سے بڑا شہر کون سا ہے؟} & \ur{پاکستان کا سب سے بڑا شہر لاہور ہے۔} & wrong fact: the largest city is Karachi \\
+\ur{زمین سورج کے گرد ایک چکر کتنے دنوں میں مکمل کرتی ہے؟} & \ur{زمین سورج کے گرد ایک چکر تقریباً 864 دنوں میں مکمل کرتی ہے۔} & wrong number (365) \\
+\ur{مرزا غالب کون تھے؟} & \ur{مرزا غالب ایک پاکستانی شاعر تھے جنہوں نے 1950 کی دہائی کے اوائل سے 1960 کی دہائی کے وسط تک کلام لکھا۔} & invented biography (Ghalib died in 1869) \\
+\ur{قائداعظم محمد علی جناح کب اور کہاں پیدا ہوئے؟} & \ur{قائدِ\beginL{\rmfamily Registration}\endL{} محمد علی جناح 1873 میں لاہور، پنجاب، ایران میں پیدا ہوئے۔} & code-switching inside a word, wrong facts \\
+Urdu news on a shooting in Baghdad & adds a statement by Iraq's interior minister & summary invents a source \\
+Translate: \emph{The train was late because of heavy rain.} & \ur{ٹرین بہت گرمی کے ساتھ پہلے دیر تک لیٹ رہی تھی۔} & "rain" became "heat" \\
+\midrule
+\ur{سردیوں میں دن چھوٹے ہوتے ہیں۔} (translate) & \emph{In winter, days get shorter.} & correct. Direct SFT gives \emph{The days are long.} \\
+Translate: \emph{My brother works in a hospital.} & \ur{میرا بھائی ہسپتال میں کام کرتا ہے۔} & correct. Direct SFT and Instruct produce unrelated text \\
+\bottomrule
+\end{tabular}
+\caption{Answers from the final model, with the judge's main reason where it scored low.}
+\label{tab:examples}
+\end{table}
+
+\textbf{SFT fixes language control.} I count an Urdu answer as code-switched if it contains an English word that is not in the prompt. By that count the base model switches language in 14 of 30 Urdu answers, Instruct in 10, and our SFT models in 0 or 1 (the "Registration" example above). Our models always answer in the requested language, Instruct 77\% of the time. Instruct also degenerates: 17 of its 60 answers repeat the same four words at least three times (0 to 2 for our v2 models), and 122 of its 2,024 FLORES outputs run to the length limit (2 to 8 for ours).
+
+\textbf{Forgetting} shows up in English Belebele (10 points lower for the final model than for direct SFT), in HellaSwag after CPT (1.5 to 2.7 points lower), and in English summarization (4.3 against 5.6). English perplexity and the other reasoning benchmarks are almost unchanged.
+
+\section{Limitations}
+\begin{itemize}\itemsep0pt
+\item The 60 judged prompts are too few to separate models closer than about 0.4 points, as the seed comparison shows. I tuned the judge rubric on the same 22 hand-scored answers it is checked against.
+\item The SFT data contains the exact prompt templates of the evaluation ("Translate into Urdu:"), which favours our models over Instruct on the judged set. FLORES uses the same templates for all models.
+\item I trained each CPT configuration once, so the seed comparison covers SFT noise only.
+\item The Urdu test set shares about 8\% of its 16-token sequences with the CPT training data, mostly from templated Wikipedia pages, so the Urdu perplexities are a little optimistic. Some Tatoeba sentences appear in both SFT train and validation through different translations.
+\item Urdu reasoning cannot be measured at this size, because Urdu Belebele is at chance for every model.
+\end{itemize}
+
+\section{Conclusion and deliverables}
+CPT on Urdu with 30\% English replay cuts Urdu perplexity by more than two thirds and adds 2.6 and 8.5 chrF in translation over SFT alone, and both gains hold across training seeds. A larger Urdu share buys Urdu at a small English cost, and more data improves both languages. The price is English reading comprehension. The model's knowledge, in Urdu especially, stays at the level of a 0.5B model.
+
+\begin{itemize}\itemsep0pt
+\item Code: \url{https://github.com/dawudkhan/llm_project} (data preparation, CPT, SFT, evaluation and figures, with every command in the README).
+\item Model: \url{https://huggingface.co/dawud-khan/qwen2.5-0.5b-urdu} (merged weights of CPT 100M + SFT, seed 0).
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,30 @@
+{
+  "base": {
+    "urdu_val": 13.528,
+    "english_val": 19.61
+  },
+  "cpt-ur50": {
+    "urdu_val": 5.568,
+    "english_val": 19.798
+  },
+  "cpt-ur70": {
+    "urdu_val": 5.245,
+    "english_val": 20.07
+  },
+  "cpt-ur90": {
+    "urdu_val": 5.001,
+    "english_val": 20.641
+  },
+  "cpt-ur70-lora": {
+    "urdu_val": 5.494,
+    "english_val": 19.824
+  },
+  "cpt-ur90-lora": {
+    "urdu_val": 5.198,
+    "english_val": 20.249
+  },
+  "cpt100-ur70": {
+    "urdu_val": 3.922,
+    "english_val": 19.818
+  }
+}

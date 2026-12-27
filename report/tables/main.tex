@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{test PPL} & \multicolumn{3}{c}{judge (out of 10)} & \multicolumn{2}{c}{FLORES chrF} & Eng. & \multicolumn{2}{c}{Belebele} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){10-11}
+model & ur & en & Luna & Luna-off & Gemma & en-ur & ur-en & avg & en & ur \\
+\midrule
+base & 13.53 & 22.59 & 2.00 & 2.75 & 3.45 & - & - & 59.1 & 45.6 & 23.4 \\
+Qwen2.5-0.5B-Instruct & 14.52 & 24.10 & 2.98 & 3.33 & 4.15 & 14.6 & 22.6 & 59.4 & 50.1 & 28.8 \\
+direct SFT & 8.92 & 25.46 & 3.60 & 4.03 & 5.36 & 18.6 & 24.4 & 60.6 & 51.1 & 30.9 \\
+CPT 15M + SFT & 5.63 & 25.36 & 3.81 & 4.22 & 5.55 & 19.5 & 27.5 & 61.0 & 46.4 & 28.8 \\
+CPT 100M + SFT (final) & 4.17 & 25.23 & 3.92 & 4.30 & 6.45 & 21.2 & 32.9 & 60.1 & 40.9 & 30.6 \\
+\bottomrule
+\end{tabular}

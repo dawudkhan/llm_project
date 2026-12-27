@@ -1,0 +1,58 @@
+{
+  "base": {
+    "urdu_test": 13.534,
+    "english_test": 22.595
+  },
+  "instruct": {
+    "urdu_test": 14.518,
+    "english_test": 24.104
+  },
+  "cpt-ur50": {
+    "urdu_test": 5.298,
+    "english_test": 22.693
+  },
+  "cpt-ur70": {
+    "urdu_test": 4.989,
+    "english_test": 23.0
+  },
+  "cpt-ur90": {
+    "urdu_test": 4.764,
+    "english_test": 23.736
+  },
+  "cpt-ur70-lora": {
+    "urdu_test": 5.228,
+    "english_test": 22.749
+  },
+  "cpt100-ur70": {
+    "urdu_test": 3.739,
+    "english_test": 22.788
+  },
+  "cpt-ur90-lora": {
+    "urdu_test": 4.953,
+    "english_test": 23.268
+  },
+  "sft-base-v2": {
+    "urdu_test": 8.927,
+    "english_test": 25.474
+  },
+  "sft-cpt-v2": {
+    "urdu_test": 5.633,
+    "english_test": 25.398
+  },
+  "sft-cpt100-v2": {
+    "urdu_test": 4.178,
+    "english_test": 25.239
+  },
+  "sft-cpt100-v2-s1": {
+    "urdu_test": 4.166,
+    "english_test": 25.214
+  },
+  "sft-base-v2-s1": {
+    "urdu_test": 8.92,
+    "english_test": 25.452
+  },
+  "sft-cpt-v2-s1": {
+    "urdu_test": 5.634,
+    "english_test": 25.326
+  }
+}

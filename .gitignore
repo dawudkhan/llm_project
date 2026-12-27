@@ -1,0 +1,12 @@
+.venv/
+.venv-eval/
+__pycache__/
+.env
+models/
+data/
+downloads/
+runs/
+report/*.aux
+report/*.log
+report/*.out
+Semester Project.pdf

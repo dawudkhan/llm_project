@@ -1,0 +1,90 @@
+{
+ "base": {
+  "urdu_answers": 30,
+  "code_switched": 14,
+  "answers": 60,
+  "repetitive": 29,
+  "hit_length_limit": 32
+ },
+ "instruct": {
+  "urdu_answers": 30,
+  "code_switched": 10,
+  "answers": 60,
+  "repetitive": 17,
+  "hit_length_limit": 20,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 122
+ },
+ "sft-base": {
+  "urdu_answers": 30,
+  "code_switched": 0,
+  "answers": 60,
+  "repetitive": 2,
+  "hit_length_limit": 4,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 14
+ },
+ "sft-cpt": {
+  "urdu_answers": 30,
+  "code_switched": 1,
+  "answers": 60,
+  "repetitive": 4,
+  "hit_length_limit": 5,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 19
+ },
+ "sft-base-v2": {
+  "urdu_answers": 30,
+  "code_switched": 0,
+  "answers": 60,
+  "repetitive": 0,
+  "hit_length_limit": 0,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 5
+ },
+ "sft-cpt-v2": {
+  "urdu_answers": 30,
+  "code_switched": 1,
+  "answers": 60,
+  "repetitive": 2,
+  "hit_length_limit": 1,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 2
+ },
+ "sft-cpt100-v2": {
+  "urdu_answers": 30,
+  "code_switched": 1,
+  "answers": 60,
+  "repetitive": 2,
+  "hit_length_limit": 1,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 3
+ },
+ "sft-base-v2-s1": {
+  "urdu_answers": 30,
+  "code_switched": 0,
+  "answers": 60,
+  "repetitive": 1,
+  "hit_length_limit": 0,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 8
+ },
+ "sft-cpt-v2-s1": {
+  "urdu_answers": 30,
+  "code_switched": 0,
+  "answers": 60,
+  "repetitive": 2,
+  "hit_length_limit": 1,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 3
+ },
+ "sft-cpt100-v2-s1": {
+  "urdu_answers": 30,
+  "code_switched": 0,
+  "answers": 60,
+  "repetitive": 0,
+  "hit_length_limit": 2,
+  "flores_outputs": 2024,
+  "flores_hit_length_limit": 3
+ }
+}

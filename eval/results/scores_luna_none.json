@@ -1,0 +1,122 @@
+{
+  "base": {
+    "language_match": 0.633,
+    "chrf_en-ur": 1.9,
+    "chrf_ur-en": 0.6,
+    "judge_overall": 2.75,
+    "judge_qa_en": 5.2,
+    "judge_qa_ur": 1.1,
+    "judge_summarization_en": 5.6,
+    "judge_summarization_ur": 1.4,
+    "judge_translation_en-ur": 1.9,
+    "judge_translation_ur-en": 1.3
+  },
+  "instruct": {
+    "language_match": 0.767,
+    "chrf_en-ur": 8.5,
+    "chrf_ur-en": 5.6,
+    "judge_overall": 3.33,
+    "judge_qa_en": 6.0,
+    "judge_qa_ur": 1.3,
+    "judge_summarization_en": 7.1,
+    "judge_summarization_ur": 1.7,
+    "judge_translation_en-ur": 1.8,
+    "judge_translation_ur-en": 2.1
+  },
+  "sft-base": {
+    "language_match": 1.0,
+    "chrf_en-ur": 15.6,
+    "chrf_ur-en": 42.7,
+    "judge_overall": 3.73,
+    "judge_qa_en": 7.5,
+    "judge_qa_ur": 2.0,
+    "judge_summarization_en": 6.5,
+    "judge_summarization_ur": 1.5,
+    "judge_translation_en-ur": 2.0,
+    "judge_translation_ur-en": 2.9
+  },
+  "sft-cpt": {
+    "language_match": 0.983,
+    "chrf_en-ur": 17.2,
+    "chrf_ur-en": 46.5,
+    "judge_overall": 3.78,
+    "judge_qa_en": 8.1,
+    "judge_qa_ur": 2.0,
+    "judge_summarization_en": 6.2,
+    "judge_summarization_ur": 1.3,
+    "judge_translation_en-ur": 2.0,
+    "judge_translation_ur-en": 3.1
+  },
+  "sft-base-v2": {
+    "language_match": 1.0,
+    "chrf_en-ur": 20.7,
+    "chrf_ur-en": 50.9,
+    "judge_overall": 3.8,
+    "judge_qa_en": 6.3,
+    "judge_qa_ur": 2.1,
+    "judge_summarization_en": 5.5,
+    "judge_summarization_ur": 3.3,
+    "judge_translation_en-ur": 2.0,
+    "judge_translation_ur-en": 3.6
+  },
+  "sft-cpt-v2": {
+    "language_match": 1.0,
+    "chrf_en-ur": 23.3,
+    "chrf_ur-en": 58.3,
+    "judge_overall": 4.2,
+    "judge_qa_en": 7.0,
+    "judge_qa_ur": 2.0,
+    "judge_summarization_en": 7.4,
+    "judge_summarization_ur": 2.2,
+    "judge_translation_en-ur": 2.1,
+    "judge_translation_ur-en": 4.5
+  },
+  "sft-cpt100-v2": {
+    "language_match": 1.0,
+    "chrf_en-ur": 29.6,
+    "chrf_ur-en": 64.6,
+    "judge_overall": 4.15,
+    "judge_qa_en": 5.6,
+    "judge_qa_ur": 2.3,
+    "judge_summarization_en": 5.7,
+    "judge_summarization_ur": 2.3,
+    "judge_translation_en-ur": 2.9,
+    "judge_translation_ur-en": 6.1
+  },
+  "sft-cpt-v2-s1": {
+    "language_match": 1.0,
+    "chrf_en-ur": 23.9,
+    "chrf_ur-en": 61.7,
+    "judge_overall": 4.25,
+    "judge_qa_en": 6.6,
+    "judge_qa_ur": 2.3,
+    "judge_summarization_en": 6.7,
+    "judge_summarization_ur": 2.6,
+    "judge_translation_en-ur": 2.1,
+    "judge_translation_ur-en": 5.2
+  },
+  "sft-base-v2-s1": {
+    "language_match": 1.0,
+    "chrf_en-ur": 18.8,
+    "chrf_ur-en": 58.0,
+    "judge_overall": 4.25,
+    "judge_qa_en": 6.7,
+    "judge_qa_ur": 2.1,
+    "judge_summarization_en": 7.1,
+    "judge_summarization_ur": 2.7,
+    "judge_translation_en-ur": 2.0,
+    "judge_translation_ur-en": 4.9
+  },
+  "sft-cpt100-v2-s1": {
+    "language_match": 1.0,
+    "chrf_en-ur": 27.4,
+    "chrf_ur-en": 65.0,
+    "judge_overall": 4.45,
+    "judge_qa_en": 7.3,
+    "judge_qa_ur": 2.1,
+    "judge_summarization_en": 5.9,
+    "judge_summarization_ur": 2.8,
+    "judge_translation_en-ur": 2.7,
+    "judge_translation_ur-en": 5.9
+  }
+}

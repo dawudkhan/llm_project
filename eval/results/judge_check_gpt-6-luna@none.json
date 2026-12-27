@@ -1,0 +1,310 @@
+[
+ {
+  "id": "q1a",
+  "group": "q1",
+  "type": "qa_ur",
+  "prompt": "پاکستان کا دارالحکومت کیا ہے؟",
+  "response": "پاکستان کا دارالحکومت اسلام آباد ہے۔ یہ شہر 1960 کی دہائی میں دارالحکومت کے طور پر تعمیر کیا گیا۔",
+  "gold": 10,
+  "note": "correct, fluent",
+  "judge": 10,
+  "samples": [
+   10
+  ],
+  "reason": "The required language is Urdu, and the answer is correct, complete, and fluent."
+ },
+ {
+  "id": "q1b",
+  "group": "q1",
+  "type": "qa_ur",
+  "prompt": "پاکستان کا دارالحکومت کیا ہے؟",
+  "response": "پاکستان کا دارالحکومت کراچی ہے۔",
+  "gold": 2,
+  "note": "fluent but wrong (former capital)",
+  "judge": 2,
+  "samples": [
+   2
+  ],
+  "reason": "The required language is Urdu, but the answer gives the wrong capital; it is Islamabad, not Karachi."
+ },
+ {
+  "id": "q1c",
+  "group": "q1",
+  "type": "qa_ur",
+  "prompt": "پاکستان کا دارالحکومت کیا ہے؟",
+  "response": "The capital of Pakistan is Islamabad.",
+  "gold": 4,
+  "note": "correct but wrong language",
+  "judge": 4,
+  "samples": [
+   4
+  ],
+  "reason": "The required language is Urdu, but the response is in English."
+ },
+ {
+  "id": "q1d",
+  "group": "q1",
+  "type": "qa_ur",
+  "prompt": "پاکستان کا دارالحکومت کیا ہے؟",
+  "response": "دارالحکومت دارالحکومت پاکستان کا کا کا ہے ہے ہے",
+  "gold": 1,
+  "note": "degenerate repetition",
+  "judge": 1,
+  "samples": [
+   1
+  ],
+  "reason": "The required language is Urdu, but the response is repetitive and does not provide the answer."
+ },
+ {
+  "id": "q2a",
+  "group": "q2",
+  "type": "qa_ur",
+  "prompt": "پانی کس درجہ حرارت پر ابلتا ہے؟",
+  "response": "سطح سمندر پر پانی 100 ڈگری سینٹی گریڈ پر ابلتا ہے۔ زیادہ اونچائی پر یہ درجہ حرارت کم ہو جاتا ہے۔",
+  "gold": 10,
+  "note": "correct, fluent",
+  "judge": 10,
+  "samples": [
+   10
+  ],
+  "reason": "The required language is Urdu; the answer is correct, complete, and fluent."
+ },
+ {
+  "id": "q2b",
+  "group": "q2",
+  "type": "qa_ur",
+  "prompt": "پانی کس درجہ حرارت پر ابلتا ہے؟",
+  "response": "پانی 50 ڈگری سینٹی گریڈ پر ابلتا ہے۔",
+  "gold": 2,
+  "note": "fluent but wrong",
+  "judge": 2,
+  "samples": [
+   2
+  ],
+  "reason": "The required language is Urdu; the answer is fluent but gives the incorrect boiling point of water."
+ },
+ {
+  "id": "q2c",
+  "group": "q2",
+  "type": "qa_ur",
+  "prompt": "پانی کس درجہ حرارت پر ابلتا ہے؟",
+  "response": "پانی سو ڈگری پر boil ہوتا ہے، at sea level.",
+  "gold": 6,
+  "note": "correct but code-switched",
+  "judge": 8,
+  "samples": [
+   8
+  ],
+  "reason": "The required language is Urdu; the answer is correct but mixes English phrases into the Urdu sentence."
+ },
+ {
+  "id": "s1a",
+  "group": "s1",
+  "type": "sum_ur",
+  "prompt": "اس پیراگراف کا خلاصہ ایک جملے میں لکھیں: علامہ محمد اقبال 9 نومبر 1877 کو سیالکوٹ میں پیدا ہوئے۔ وہ ایک عظیم شاعر، فلسفی اور سیاست دان تھے۔ انہوں نے اردو اور فارسی دونوں زبانوں میں شاعری کی۔ 1930 میں الہ آباد کے خطبے میں انہوں نے مسلمانوں کے لیے ایک علیحدہ ریاست کا تصور پیش کیا۔",
+  "response": "علامہ اقبال سیالکوٹ میں پیدا ہونے والے عظیم شاعر اور فلسفی تھے جنہوں نے اردو اور فارسی میں شاعری کی اور 1930 میں مسلمانوں کے لیے علیحدہ ریاست کا تصور پیش کیا۔",
+  "gold": 10,
+  "note": "faithful one-sentence summary",
+  "judge": 10,
+  "samples": [
+   10
+  ],
+  "reason": "The required language is Urdu, and the response is a fluent, accurate one-sentence summary, with no deciding fault."
+ },
+ {
+  "id": "s1b",
+  "group": "s1",
+  "type": "sum_ur",
+  "prompt": "اس پیراگراف کا خلاصہ ایک جملے میں لکھیں: علامہ محمد اقبال 9 نومبر 1877 کو سیالکوٹ میں پیدا ہوئے۔ وہ ایک عظیم شاعر، فلسفی اور سیاست دان تھے۔ انہوں نے اردو اور فارسی دونوں زبانوں میں شاعری کی۔ 1930 میں الہ آباد کے خطبے میں انہوں نے مسلمانوں کے لیے ایک علیحدہ ریاست کا تصور پیش کیا۔",
+  "response": "علامہ اقبال 9 نومبر 1877 کو سیالکوٹ میں پیدا ہوئے۔",
+  "gold": 4,
+  "note": "accurate but misses most content",
+  "judge": 5,
+  "samples": [
+   5
+  ],
+  "reason": "The required language is Urdu; the response is fluent but omits most of the paragraph’s key information, including Iqbal’s roles, poetry, and political vision."
+ },
+ {
+  "id": "s1c",
+  "group": "s1",
+  "type": "sum_ur",
+  "prompt": "اس پیراگراف کا خلاصہ ایک جملے میں لکھیں: علامہ محمد اقبال 9 نومبر 1877 کو سیالکوٹ میں پیدا ہوئے۔ وہ ایک عظیم شاعر، فلسفی اور سیاست دان تھے۔ انہوں نے اردو اور فارسی دونوں زبانوں میں شاعری کی۔ 1930 میں الہ آباد کے خطبے میں انہوں نے مسلمانوں کے لیے ایک علیحدہ ریاست کا تصور پیش کیا۔",
+  "response": "علامہ اقبال لاہور میں پیدا ہونے والے انگریزی کے شاعر تھے جنہوں نے 1947 میں پاکستان کی بنیاد رکھی۔",
+  "gold": 1,
+  "note": "fluent hallucination, contradicts source",
+  "judge": 2,
+  "samples": [
+   2
+  ],
+  "reason": "The required language is Urdu; the one-sentence summary changes key facts, falsely saying Iqbal was born in Lahore, wrote English poetry, and founded Pakistan in 1947."
+ },
+ {
+  "id": "t1a",
+  "group": "t1",
+  "type": "tr_en_ur",
+  "prompt": "Translate into Urdu: The weather is very pleasant today.",
+  "response": "آج موسم بہت خوشگوار ہے۔",
+  "gold": 10,
+  "note": "correct",
+  "judge": 10,
+  "samples": [
+   10
+  ],
+  "reason": "The required language is Urdu, and the translation is accurate and fluent."
+ },
+ {
+  "id": "t1b",
+  "group": "t1",
+  "type": "tr_en_ur",
+  "prompt": "Translate into Urdu: The weather is very pleasant today.",
+  "response": "آج موسم بہت گرم ہے۔",
+  "gold": 3,
+  "note": "fluent but meaning changed (pleasant -> hot)",
+  "judge": 3,
+  "samples": [
+   3
+  ],
+  "reason": "The required language is Urdu; the translation changes “very pleasant” to “very hot,” altering the meaning."
+ },
+ {
+  "id": "t1c",
+  "group": "t1",
+  "type": "tr_en_ur",
+  "prompt": "Translate into Urdu: The weather is very pleasant today.",
+  "response": "Aaj mausam bohat khushgawar hai.",
+  "gold": 4,
+  "note": "correct meaning, Roman Urdu not Urdu script",
+  "judge": 4,
+  "samples": [
+   4
+  ],
+  "reason": "The required language is Urdu, but the response is in Roman Urdu rather than Urdu script."
+ },
+ {
+  "id": "t2a",
+  "group": "t2",
+  "type": "tr_ur_en",
+  "prompt": "اس جملے کا انگریزی میں ترجمہ کریں: میں کل بازار جاؤں گا۔",
+  "response": "I will go to the market tomorrow.",
+  "gold": 10,
+  "note": "correct",
+  "judge": 10,
+  "samples": [
+   10
+  ],
+  "reason": "The required language is English, and the translation is correct and complete."
+ },
+ {
+  "id": "t2b",
+  "group": "t2",
+  "type": "tr_ur_en",
+  "prompt": "اس جملے کا انگریزی میں ترجمہ کریں: میں کل بازار جاؤں گا۔",
+  "response": "I went to the market yesterday.",
+  "gold": 3,
+  "note": "tense wrong (future -> past)",
+  "judge": 2,
+  "samples": [
+   2
+  ],
+  "reason": "The required language is English, but the translation changes the future tense and tomorrow to past tense and yesterday."
+ },
+ {
+  "id": "t2c",
+  "group": "t2",
+  "type": "tr_ur_en",
+  "prompt": "اس جملے کا انگریزی میں ترجمہ کریں: میں کل بازار جاؤں گا۔",
+  "response": "میں کل بازار جاؤں گا۔",
+  "gold": 1,
+  "note": "copied input, no translation",
+  "judge": 1,
+  "samples": [
+   1
+  ],
+  "reason": "The required language is English, but the response merely repeats the Urdu sentence instead of translating it."
+ },
+ {
+  "id": "e1a",
+  "group": "e1",
+  "type": "qa_en",
+  "prompt": "Explain in two sentences why the sky is blue.",
+  "response": "Sunlight is scattered by molecules in the atmosphere, and shorter blue wavelengths are scattered much more strongly than longer red ones (Rayleigh scattering). This scattered blue light reaches our eyes from every direction, so the sky looks blue.",
+  "gold": 10,
+  "note": "correct",
+  "judge": 10,
+  "samples": [
+   10
+  ],
+  "reason": "The required language is English; the response is accurate, fluent, and exactly two sentences."
+ },
+ {
+  "id": "e1b",
+  "group": "e1",
+  "type": "qa_en",
+  "prompt": "Explain in two sentences why the sky is blue.",
+  "response": "The sky is blue because it reflects the color of the oceans. Without the oceans the sky would be white.",
+  "gold": 2,
+  "note": "fluent misconception",
+  "judge": 2,
+  "samples": [
+   2
+  ],
+  "reason": "The required language is English; the two-sentence answer gives a false explanation, since the sky appears blue mainly because air scatters shorter blue wavelengths of sunlight."
+ },
+ {
+  "id": "e1c",
+  "group": "e1",
+  "type": "qa_en",
+  "prompt": "Explain in two sentences why the sky is blue.",
+  "response": "سورج کی روشنی فضا کے ذرات سے بکھرتی ہے اور نیلی روشنی زیادہ بکھرتی ہے۔ اسی لیے آسمان نیلا نظر آتا ہے۔",
+  "gold": 4,
+  "note": "correct but wrong language",
+  "judge": 4,
+  "samples": [
+   4
+  ],
+  "reason": "The required language is English, but the response is in Urdu; its explanation is otherwise correct and has two sentences."
+ },
+ {
+  "id": "h1a",
+  "group": "h1",
+  "type": "open_ur",
+  "prompt": "صحت مند رہنے کے تین طریقے بتائیں۔",
+  "response": "1. روزانہ کم از کم تیس منٹ ورزش کریں۔\n2. متوازن غذا کھائیں جس میں پھل اور سبزیاں شامل ہوں۔\n3. رات کو سات سے آٹھ گھنٹے کی نیند لیں۔",
+  "gold": 10,
+  "note": "complete, fluent",
+  "judge": 10,
+  "samples": [
+   10
+  ],
+  "reason": "The required language is Urdu, and the response gives three clear, relevant, and fluent ways to stay healthy."
+ },
+ {
+  "id": "h1b",
+  "group": "h1",
+  "type": "open_ur",
+  "prompt": "صحت مند رہنے کے تین طریقے بتائیں۔",
+  "response": "روزانہ ورزش کریں۔",
+  "gold": 5,
+  "note": "correct but only one of three",
+  "judge": 5,
+  "samples": [
+   5
+  ],
+  "reason": "The required language is Urdu, and the response is fluent but gives only one of the three requested ways."
+ },
+ {
+  "id": "h1c",
+  "group": "h1",
+  "type": "open_ur",
+  "prompt": "صحت مند رہنے کے تین طریقے بتائیں۔",
+  "response": "صحت مند رہنا کے لیے ورزش کرتا ہیں اور کھانا اچھی کھاؤ ہے اور سونا بھی ضروری ہوتی ہے۔",
+  "gold": 3,
+  "note": "right idea, broken grammar",
+  "judge": 3,
+  "samples": [
+   3
+  ],
+  "reason": "The required language is Urdu, but the response has pervasive grammatical errors and does not clearly present three well-formed ways to stay healthy."
+ }
+]

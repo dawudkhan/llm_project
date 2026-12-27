@@ -1,0 +1,14 @@
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{val PPL} & \multicolumn{2}{c}{test PPL} & Eng. & & \multicolumn{2}{c}{Belebele} \\ \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){10-11}
+CPT & Urdu/Eng. & tokens & ur & en & ur & en & avg & HellaSwag & en & ur \\
+\midrule
+base model & - & - & 13.53 & 19.61 & 13.53 & 22.59 & 59.1 & 52.3 & 45.6 & 23.4 \\
+full & 50/50 & 15M & 5.57 & 19.80 & 5.30 & 22.69 & 59.1 & 50.5 & 33.8 & 23.8 \\
+full & 70/30 & 15M & 5.25 & 20.07 & 4.99 & 23.00 & 59.3 & 50.8 & 33.6 & 23.4 \\
+full & 90/10 & 15M & 5.00 & 20.64 & 4.76 & 23.74 & 59.0 & 50.6 & 38.7 & 25.8 \\
+LoRA & 70/30 & 15M & 5.49 & 19.82 & 5.23 & 22.75 & 59.1 & 50.7 & 31.2 & 23.0 \\
+LoRA & 90/10 & 15M & 5.20 & 20.25 & 4.95 & 23.27 & 59.2 & 50.2 & 34.6 & 23.0 \\
+full & 70/30 & 100M & 3.92 & 19.82 & 3.74 & 22.79 & 58.5 & 49.6 & 29.6 & 23.0 \\
+\bottomrule
+\end{tabular}

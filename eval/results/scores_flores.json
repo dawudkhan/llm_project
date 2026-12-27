@@ -1,0 +1,122 @@
+{
+ "chrf": {
+  "instruct": {
+   "en-ur": 14.57,
+   "ur-en": 22.62
+  },
+  "sft-base": {
+   "en-ur": 17.85,
+   "ur-en": 24.23
+  },
+  "sft-cpt": {
+   "en-ur": 19.79,
+   "ur-en": 28.15
+  },
+  "sft-base-v2": {
+   "en-ur": 18.35,
+   "ur-en": 24.66
+  },
+  "sft-cpt-v2": {
+   "en-ur": 19.76,
+   "ur-en": 27.66
+  },
+  "sft-cpt100-v2": {
+   "en-ur": 21.11,
+   "ur-en": 32.82
+  },
+  "sft-base-v2-s1": {
+   "en-ur": 18.93,
+   "ur-en": 24.07
+  },
+  "sft-cpt-v2-s1": {
+   "en-ur": 19.26,
+   "ur-en": 27.33
+  },
+  "sft-cpt100-v2-s1": {
+   "en-ur": 21.29,
+   "ur-en": 32.88
+  }
+ },
+ "bootstrap": {
+  "sft-cpt-v2 vs sft-base-v2 en-ur": {
+   "diff": 1.41,
+   "p": 0.001
+  },
+  "sft-cpt-v2 vs sft-base-v2 ur-en": {
+   "diff": 3.0,
+   "p": 0.001
+  },
+  "sft-cpt100-v2 vs sft-cpt-v2 en-ur": {
+   "diff": 1.35,
+   "p": 0.001
+  },
+  "sft-cpt100-v2 vs sft-cpt-v2 ur-en": {
+   "diff": 5.16,
+   "p": 0.001
+  },
+  "sft-cpt-v2-s1 vs sft-base-v2-s1 en-ur": {
+   "diff": 0.34,
+   "p": 0.093
+  },
+  "sft-cpt-v2-s1 vs sft-base-v2-s1 ur-en": {
+   "diff": 3.26,
+   "p": 0.001
+  },
+  "sft-cpt100-v2-s1 vs sft-cpt-v2-s1 en-ur": {
+   "diff": 2.02,
+   "p": 0.001
+  },
+  "sft-cpt100-v2-s1 vs sft-cpt-v2-s1 ur-en": {
+   "diff": 5.56,
+   "p": 0.001
+  },
+  "sft-base-v2-s1 vs sft-base-v2 en-ur": {
+   "diff": 0.58,
+   "p": 0.001
+  },
+  "sft-base-v2-s1 vs sft-base-v2 ur-en": {
+   "diff": -0.59,
+   "p": 0.003
+  },
+  "sft-cpt-v2-s1 vs sft-cpt-v2 en-ur": {
+   "diff": -0.49,
+   "p": 0.006
+  },
+  "sft-cpt-v2-s1 vs sft-cpt-v2 ur-en": {
+   "diff": -0.33,
+   "p": 0.1229
+  },
+  "sft-cpt100-v2-s1 vs sft-cpt100-v2 en-ur": {
+   "diff": 0.18,
+   "p": 0.4058
+  },
+  "sft-cpt100-v2-s1 vs sft-cpt100-v2 ur-en": {
+   "diff": 0.06,
+   "p": 0.7736
+  },
+  "sft-cpt vs sft-base en-ur": {
+   "diff": 1.94,
+   "p": 0.001
+  },
+  "sft-cpt vs sft-base ur-en": {
+   "diff": 3.92,
+   "p": 0.001
+  },
+  "sft-base-v2 vs sft-base en-ur": {
+   "diff": 0.5,
+   "p": 0.005
+  },
+  "sft-base-v2 vs sft-base ur-en": {
+   "diff": 0.43,
+   "p": 0.043
+  },
+  "sft-cpt100-v2 vs instruct en-ur": {
+   "diff": 6.54,
+   "p": 0.001
+  },
+  "sft-cpt100-v2 vs instruct ur-en": {
+   "diff": 10.2,
+   "p": 0.001
+  }
+ }
+}
